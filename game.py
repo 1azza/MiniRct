@@ -17,8 +17,9 @@ class Game:
     def run(self):
         self.iso_renderer.load_map()
         self.tile_coords = (0, 0)
-        while True:
-            self.update()
+        while self.running:
+            if self.update() == 0:
+                self.running = False
 
     def update(self):
         self.clock.tick(144)
